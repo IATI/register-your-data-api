@@ -65,6 +65,22 @@ async def send_email_async(email_sender: EmailSender, trace_id: str, email: Emai
         )
         return
 
+    if email.reply_to_email:
+        try:
+            validate_email(email.reply_to_email, check_deliverability=False)
+        except EmailNotValidError:
+            app_logger.info(
+                f"send_email_async() - Reply-To Email address is invalid - "
+                f"trace id: {trace_id} - subject: {email.subject} - "
+            )
+            audit_logger.info(
+                f"send_email_async() - Reply-To email address is invalid - "
+                f"trace id: {trace_id} - "
+                f"reply-to: {email.reply_to_email} - "
+                f"recipient: {email.to_email} - subject: {email.subject}"
+            )
+            email.reply_to_email = None
+
     recipient_email_hashed = hashlib.sha256(email.to_email.encode()).hexdigest()
 
     app_logger.debug(

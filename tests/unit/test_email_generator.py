@@ -37,6 +37,8 @@ def test_generate_email_content_user_requested_to_join_org() -> None:
     )
 
     assert isinstance(result, Email)
+    assert result.reply_to_email is None
+
     _assert_template_variables_replaced(
         result.subject,
         templates_dir / "user_requested_to_join_org_subject.txt",
@@ -76,9 +78,12 @@ def test_generate_email_content_new_org_needs_approval() -> None:
     result = generator.generate_email_content(
         EmailType.NEW_ORG_NEEDS_APPROVAL,
         **template_values,
+        reply_to_email="alex.admin@example.org",
     )
 
     assert isinstance(result, Email)
+    assert result.reply_to_email == "alex.admin@example.org"
+
     _assert_template_variables_replaced(
         result.subject,
         templates_dir / "new_org_needs_approval_subject.txt",
