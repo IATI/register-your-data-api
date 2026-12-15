@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.3.14] - 2026-12-15
+
+### Added
+
+- New-organisation approval emails to IATI Support now set `Reply-To` to the user who
+  created the organisation, so Zendesk makes them the ticket requester (https://github.com/IATI/register-your-data-api/issues/98).
+
 ## [0.3.13] - 2026-11-05
 
 ### Changed
