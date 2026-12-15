@@ -17,6 +17,7 @@ class Email:
     subject: str
     content_text: str
     content_html: str
+    reply_to_email: str | None = None
 
 
 class EmailType(Enum):
@@ -49,6 +50,7 @@ class EmailGenerator:
         from_email: str,
         to_name: str,
         to_email: str,
+        reply_to_email: str | None = None,
         **template_vars: str,
     ) -> Email:
         """
@@ -60,6 +62,7 @@ class EmailGenerator:
             from_email: The email address of the sender
             to_name: The name of the recipient
             to_email: The email address of the recipient
+            reply_to_email: Optional address for the Reply-To header, defaults to the sender
             **template_vars: Additional template variables specific to the email type
 
         Returns:
@@ -98,4 +101,5 @@ class EmailGenerator:
             subject=subject,
             content_text=text_content,
             content_html=html_content,
+            reply_to_email=reply_to_email,
         )

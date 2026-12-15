@@ -23,9 +23,13 @@ class AzureEmailSender(EmailSender):
         self._client = EmailClient.from_connection_string(connection_string)
 
     def send(self, email: Email) -> None:
+        reply_to = [{"address": email.from_email, "displayName": email.from_name}]
+        if email.reply_to_email:
+            reply_to = [{"address": email.reply_to_email}]
+
         message = {
             "senderAddress": email.from_email,
-            "replyTo": [{"address": email.from_email, "displayName": email.from_name}],
+            "replyTo": reply_to,
             "recipients": {"to": [{"address": email.to_email, "displayName": email.to_name}]},
             "content": {
                 "subject": email.subject,

@@ -282,6 +282,7 @@ def create_reporting_org(
             context.email_sender_ryd_from_email,
             "IATI Support",
             context.email_address_for_iati_support_approvals,
+            reply_to_email=user_email,
             org_id=user_reporting_org.id,
             org_short_name=user_reporting_org.metadata.short_name if user_reporting_org.metadata.short_name else "",
             org_human_readable_name=user_reporting_org.metadata.human_readable_name,
